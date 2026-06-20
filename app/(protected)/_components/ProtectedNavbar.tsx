@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useRouter, usePathname, Link } from '@/i18n/navigation';
+import { useLocale } from 'next-intl';
 import styles from './ProtectedNavbar.module.css';
 
 type ProtectedNavbarProps = {
@@ -9,8 +11,13 @@ type ProtectedNavbarProps = {
   isAuthenticated?: boolean;
 };
 
+const LOCALES = ['es', 'en', 'fr', 'it', 'de'] as const;
+
 export function ProtectedNavbar({ userName, isAuthenticated = true }: ProtectedNavbarProps) {
+  const t = useTranslations('nav');
   const router = useRouter();
+  const pathname = usePathname();
+  const locale = useLocale();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
   return (
@@ -23,10 +30,10 @@ export function ProtectedNavbar({ userName, isAuthenticated = true }: ProtectedN
 
           <div className={styles.desktopNav}>
             <button className={styles.navButton} onClick={() => router.push('/library')} type="button">
-              Librería
+              {t('library')}
             </button>
             <button className={styles.navButton} onClick={() => router.push('/coworking')} type="button">
-              Co-working
+              {t('coworking')}
             </button>
           </div>
 
@@ -39,16 +46,29 @@ export function ProtectedNavbar({ userName, isAuthenticated = true }: ProtectedN
             </button>
           </div>
 
+          <div className={styles.localeSwitcher}>
+            {LOCALES.map((loc) => (
+              <button
+                key={loc}
+                className={`${styles.localeButton} ${locale === loc ? styles.localeActive : ''}`}
+                onClick={() => router.replace(pathname, { locale: loc })}
+                type="button"
+              >
+                {loc.toUpperCase()}
+              </button>
+            ))}
+          </div>
+
           {isAuthenticated ? (
             <>
               <span className={styles.userName}>{userName}</span>
               <button aria-label="logout" className={styles.logoutButton} onClick={() => setLogoutModalOpen(true)} type="button">
-                Salir
+                {t('logout')}
               </button>
             </>
           ) : (
             <a className={styles.logoutButton} href="/auth/login">
-              Iniciar sesión
+              {t('login')}
             </a>
           )}
         </div>
@@ -57,15 +77,15 @@ export function ProtectedNavbar({ userName, isAuthenticated = true }: ProtectedN
       {logoutModalOpen ? (
         <div className={styles.modalOverlay}>
           <div className={styles.modalCard}>
-            <h2 className={styles.modalTitle}>Cerrar sesión</h2>
-            <p className={styles.modalText}>¿Estás seguro de que deseas cerrar sesión?</p>
+            <h2 className={styles.modalTitle}>{t('logoutModal.title')}</h2>
+            <p className={styles.modalText}>{t('logoutModal.message')}</p>
 
             <div className={styles.modalActions}>
               <button className={styles.modalCancel} onClick={() => setLogoutModalOpen(false)} type="button">
-                Cancelar
+                {t('logoutModal.cancel')}
               </button>
               <a className={styles.modalConfirm} href="/auth/logout">
-                Cerrar sesión
+                {t('logoutModal.confirm')}
               </a>
             </div>
           </div>

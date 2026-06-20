@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { useTranslations } from 'next-intl';
 import { coworkingService } from '@/lib/coworkingService';
 import type { Reservation } from '@/types';
 import styles from './ReservationModal.module.css';
@@ -21,6 +22,7 @@ const toLocalInput = (iso: string) => {
 };
 
 export default function ReservationModal({ open, onClose, spaceId, userId, existingReservation, onSaved }: Props) {
+  const t = useTranslations('reservation');
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
   const [error, setError] = useState('');
@@ -48,8 +50,8 @@ export default function ReservationModal({ open, onClose, spaceId, userId, exist
     e.preventDefault();
     setError('');
 
-    if (!startTime || !endTime) { setError('Debes seleccionar hora de inicio y fin.'); return; }
-    if (new Date(endTime) <= new Date(startTime)) { setError('La hora de fin debe ser posterior a la de inicio.'); return; }
+    if (!startTime || !endTime) { setError(t('errors.required')); return; }
+    if (new Date(endTime) <= new Date(startTime)) { setError(t('errors.invalid')); return; }
 
     setLoading(true);
     try {
@@ -64,7 +66,7 @@ export default function ReservationModal({ open, onClose, spaceId, userId, exist
       onSaved?.();
       onClose();
     } catch {
-      setError('Error al guardar la reserva. Vuelve a intentarlo.');
+      setError(t('errors.save'));
     } finally {
       setLoading(false);
     }
@@ -75,20 +77,20 @@ export default function ReservationModal({ open, onClose, spaceId, userId, exist
       <div className={styles.modal}>
         <div className={styles.modalHeader}>
           <div>
-            <p className={styles.modalLabel}>{existingReservation ? 'Editar reserva' : 'Nueva reserva'}</p>
-            <h2 className={styles.modalTitle}>{existingReservation ? 'Modificar reserva' : 'Crear reserva'}</h2>
+            <p className={styles.modalLabel}>{existingReservation ? t('editLabel') : t('newLabel')}</p>
+            <h2 className={styles.modalTitle}>{existingReservation ? t('editTitle') : t('newTitle')}</h2>
           </div>
-          <button type="button" className={styles.closeButton} onClick={onClose}>Cerrar</button>
+          <button type="button" className={styles.closeButton} onClick={onClose}>{t('close')}</button>
         </div>
 
         <form className={styles.form} onSubmit={handleSave}>
           <div className={styles.fieldGrid}>
             <label className={styles.fieldGroup}>
-              <span className={styles.labelText}>Hora de inicio</span>
+              <span className={styles.labelText}>{t('startTime')}</span>
               <input className={styles.input} type="datetime-local" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
             </label>
             <label className={styles.fieldGroup}>
-              <span className={styles.labelText}>Hora de fin</span>
+              <span className={styles.labelText}>{t('endTime')}</span>
               <input className={styles.input} type="datetime-local" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
             </label>
           </div>
@@ -96,9 +98,9 @@ export default function ReservationModal({ open, onClose, spaceId, userId, exist
           {error && <p className={styles.errorText}>{error}</p>}
 
           <div className={styles.actions}>
-            <button type="button" className={styles.buttonCancel} onClick={onClose} disabled={loading}>Cancelar</button>
+            <button type="button" className={styles.buttonCancel} onClick={onClose} disabled={loading}>{t('cancel')}</button>
             <button type="submit" className={styles.buttonSubmit} disabled={loading}>
-              {existingReservation ? 'Actualizar' : 'Reservar'}
+              {existingReservation ? t('update') : t('submit')}
             </button>
           </div>
         </form>

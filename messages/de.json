@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "library": "Bibliothek",
+    "coworking": "Co-working",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "logoutModal": {
+      "title": "Abmelden",
+      "message": "Sind Sie sicher, dass Sie sich abmelden möchten?",
+      "cancel": "Abbrechen",
+      "confirm": "Abmelden"
+    }
+  },
+  "home": {
+    "title": "Willkommen bei NEXUS",
+    "subtitle": "Ihre umfassende Universitätsplattform",
+    "loginButton": "Anmelden",
+    "services": "Unsere Dienste",
+    "library": { "title": "Universitätsbibliothek", "description": "Greifen Sie auf Tausende akademischer Bücher und Zeitschriften zu" },
+    "coworking": { "title": "Co-working", "description": "Buchen Sie kollaborative Arbeitsräume" },
+    "cafeteria": { "title": "Cafeteria", "description": "Demnächst verfügbar" },
+    "events": { "title": "Veranstaltungen", "description": "Demnächst verfügbar" },
+    "access": "Zugriff",
+    "unavailable": "Nicht verfügbar"
+  },
+  "library": {
+    "title": "Universitätsbibliothek",
+    "bestsellers": "Die 10 meistverkauften",
+    "category": "Kategorie: {name}",
+    "categories": "Kategorien",
+    "close": "Schließen",
+    "loadingCategories": "Kategorien werden geladen...",
+    "filters": {
+      "search": "Suche",
+      "searchPlaceholder": "Buchtitel...",
+      "year": "Jahr",
+      "type": "Typ",
+      "all": "Alle",
+      "book": "Buch",
+      "magazine": "Zeitschrift",
+      "apply": "Filter anwenden",
+      "applying": "Wird angewendet..."
+    },
+    "empty": "Keine Bücher mit diesen Filtern gefunden.",
+    "back": "Zurück",
+    "isbn": "ISBN",
+    "publicationYear": "Erscheinungsjahr",
+    "na": "Nicht verfügbar",
+    "description": "Beschreibung",
+    "noDescription": "Keine Beschreibung verfügbar.",
+    "addToCart": "In den Warenkorb",
+    "addedToCart": "Buch zum Warenkorb hinzugefügt."
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "empty": "Ihr Warenkorb ist leer",
+    "user": "Benutzer: {id}",
+    "remove": "Entfernen",
+    "total": "Gesamt: €{amount}",
+    "buy": "Kaufen",
+    "buying": "Kaufvorgang...",
+    "success": "Kauf erfolgreich abgeschlossen.",
+    "error": "Fehler beim Kaufvorgang.",
+    "emptyError": "Ihr Warenkorb ist leer.",
+    "back": "Zurück"
+  },
+  "historic": {
+    "title": "Kaufhistorie",
+    "subtitle": "Zuvor erworbene Bücher",
+    "empty": "Noch keine Käufe in der Historie."
+  },
+  "coworking": {
+    "title": "Co-working-Bereiche",
+    "subtitle": "Finden und buchen Sie verfügbare Arbeitsräume.",
+    "badge": { "title": "Co-working", "text": "Verwalten Sie Ihre Reservierungen hier." },
+    "spaces": { "title": "Alle Bereiche", "subtitle": "Klicken Sie auf einen Bereich für weitere Informationen.", "loading": "Bereiche werden geladen..." },
+    "capacity": "Kapazität für {n} Personen",
+    "occupied": "Besetzt",
+    "available": "Verfügbar",
+    "reservedBy": "Reserviert von {name}",
+    "reserve": "Bereich reservieren",
+    "myReservations": { "title": "Meine Reservierungen", "subtitle": "Bearbeiten oder löschen Sie Ihre aktiven Reservierungen.", "loading": "Reservierungen werden geladen...", "empty": "Sie haben keine aktiven Reservierungen." },
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "confirm": { "title": "Reservierung löschen", "message": "Sind Sie sicher, dass Sie diese Reservierung löschen möchten?", "cancel": "Abbrechen", "confirm": "Löschen", "error": "Reservierung konnte nicht gelöscht werden. Bitte versuchen Sie es erneut." }
+  },
+  "reservation": {
+    "newLabel": "Neue Reservierung",
+    "newTitle": "Reservierung erstellen",
+    "editLabel": "Reservierung bearbeiten",
+    "editTitle": "Reservierung ändern",
+    "close": "Schließen",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit",
+    "cancel": "Abbrechen",
+    "submit": "Reservieren",
+    "update": "Aktualisieren",
+    "errors": {
+      "required": "Sie müssen Start- und Endzeit auswählen.",
+      "invalid": "Die Endzeit muss nach der Startzeit liegen.",
+      "save": "Fehler beim Speichern der Reservierung. Bitte versuchen Sie es erneut."
+    }
+  }
+}

@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import styles from './AddToCartButton.module.css';
 
 export function AddToCartButton() {
+  const t = useTranslations('library');
   const [addedToCart, setAddedToCart] = useState(false);
 
   useEffect(() => {
@@ -14,9 +16,9 @@ export function AddToCartButton() {
 
   return (
     <div className={styles.root}>
-      {addedToCart ? <p className={styles.success}>Libro añadido al carrito.</p> : null}
+      {addedToCart ? <p className={styles.success}>{t('addedToCart')}</p> : null}
       <button className={styles.button} onClick={() => setAddedToCart(true)} type="button">
-        Añadir al carrito
+        {t('addToCart')}
       </button>
     </div>
   );

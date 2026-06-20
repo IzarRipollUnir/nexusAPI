@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import type { Category } from '@/types';
 import styles from './LibraryHeader.module.css';
 
 export function LibraryHeader() {
+  const t = useTranslations('library');
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loadingCategories, setLoadingCategories] = useState(true);
@@ -36,7 +38,7 @@ export function LibraryHeader() {
     <>
       <div className={styles.root}>
         <div className={styles.topRow}>
-          <h1 className={styles.title}>Librería Universitaria</h1>
+          <h1 className={styles.title}>{t('title')}</h1>
 
           <div className={styles.actions}>
             <button aria-label="home" className={styles.actionButton} onClick={() => router.push('/library')} type="button">🏠</button>
@@ -51,14 +53,14 @@ export function LibraryHeader() {
         <div className={styles.drawerOverlay} onClick={() => setDrawerOpen(false)}>
           <aside className={styles.drawerPanel} onClick={(e) => e.stopPropagation()}>
             <div className={styles.drawerHeader}>
-              <h2 className={styles.drawerTitle}>Categorías</h2>
-              <button className={styles.drawerClose} onClick={() => setDrawerOpen(false)} type="button">Cerrar</button>
+              <h2 className={styles.drawerTitle}>{t('categories')}</h2>
+              <button className={styles.drawerClose} onClick={() => setDrawerOpen(false)} type="button">{t('close')}</button>
             </div>
 
             <hr className={styles.divider} />
 
             {loadingCategories ? (
-              <p className={styles.loadingText}>Cargando categorías...</p>
+              <p className={styles.loadingText}>{t('loadingCategories')}</p>
             ) : (
               <ul className={styles.categoryList}>
                 {categories.map((category) => (

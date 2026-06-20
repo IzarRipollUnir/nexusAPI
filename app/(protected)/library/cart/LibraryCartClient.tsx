@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import type { Book } from '@/types';
 import styles from './LibraryCartClient.module.css';
 
@@ -34,6 +35,7 @@ const DEMO_BOOKS: Book[] = [
 type Props = { userId: number };
 
 export function LibraryCartClient({ userId }: Props) {
+  const t = useTranslations('cart');
   const router = useRouter();
   const [books, setBooks] = useState<Book[]>(DEMO_BOOKS);
   const [submitting, setSubmitting] = useState(false);
@@ -56,7 +58,7 @@ export function LibraryCartClient({ userId }: Props) {
 
     try {
       if (books.length === 0) {
-        setErrorMessage('Tu carrito está vacío.');
+        setErrorMessage(t('emptyError'));
         return;
       }
 
@@ -72,9 +74,9 @@ export function LibraryCartClient({ userId }: Props) {
       if (!response.ok) throw new Error('Error en la compra');
 
       setBooks([]);
-      setSuccessMessage('Compra realizada con éxito.');
+      setSuccessMessage(t('success'));
     } catch {
-      setErrorMessage('Error al realizar la compra.');
+      setErrorMessage(t('error'));
     } finally {
       setSubmitting(false);
     }
@@ -83,17 +85,17 @@ export function LibraryCartClient({ userId }: Props) {
   if (books.length === 0 && !successMessage) {
     return (
       <section className={styles.root}>
-        <button className={styles.backButton} onClick={() => router.back()} type="button">Volver</button>
-        <h2 className={styles.emptyTitle}>Tu carrito está vacío</h2>
+        <button className={styles.backButton} onClick={() => router.back()} type="button">{t('back')}</button>
+        <h2 className={styles.emptyTitle}>{t('empty')}</h2>
       </section>
     );
   }
 
   return (
     <section className={styles.root}>
-      <button className={styles.backButton} onClick={() => router.back()} type="button">Volver</button>
-      <h1 className={styles.title}>Carrito de Compras</h1>
-      <p className={styles.user}>Usuario: {userId}</p>
+      <button className={styles.backButton} onClick={() => router.back()} type="button">{t('back')}</button>
+      <h1 className={styles.title}>{t('title')}</h1>
+      <p className={styles.user}>{t('user', { id: userId })}</p>
       <hr className={styles.divider} />
 
       {errorMessage ? <div className={styles.messageError}>{errorMessage}</div> : null}
@@ -113,16 +115,16 @@ export function LibraryCartClient({ userId }: Props) {
             <p className={styles.itemAuthor}>{book.author}</p>
             <p className={styles.itemPrice}>€{book.price?.toFixed(2) ?? '0.00'}</p>
             <button className={styles.removeButton} onClick={() => handleRemove(book.id)} type="button">
-              Eliminar
+              {t('remove')}
             </button>
           </div>
         </article>
       ))}
 
       <hr className={styles.divider} />
-      <p className={styles.total}>Total: €{totalPrice.toFixed(2)}</p>
+      <p className={styles.total}>{t('total', { amount: totalPrice.toFixed(2) })}</p>
       <button className={styles.purchaseButton} disabled={submitting} onClick={handlePurchase} type="button">
-        {submitting ? 'Comprando...' : 'Comprar'}
+        {submitting ? t('buying') : t('buy')}
       </button>
     </section>
   );

@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "library": "Bibliothèque",
+    "coworking": "Co-working",
+    "logout": "Déconnexion",
+    "login": "Se connecter",
+    "logoutModal": {
+      "title": "Déconnexion",
+      "message": "Êtes-vous sûr de vouloir vous déconnecter ?",
+      "cancel": "Annuler",
+      "confirm": "Déconnexion"
+    }
+  },
+  "home": {
+    "title": "Bienvenue sur NEXUS",
+    "subtitle": "Votre plateforme universitaire intégrée",
+    "loginButton": "Se connecter",
+    "services": "Nos Services",
+    "library": { "title": "Bibliothèque Universitaire", "description": "Accédez à des milliers de livres et revues académiques" },
+    "coworking": { "title": "Co-working", "description": "Réservez des espaces de travail collaboratif" },
+    "cafeteria": { "title": "Cafétéria", "description": "Bientôt disponible" },
+    "events": { "title": "Événements", "description": "Bientôt disponible" },
+    "access": "Accéder",
+    "unavailable": "Non disponible"
+  },
+  "library": {
+    "title": "Bibliothèque Universitaire",
+    "bestsellers": "Les 10 meilleures ventes",
+    "category": "Catégorie : {name}",
+    "categories": "Catégories",
+    "close": "Fermer",
+    "loadingCategories": "Chargement des catégories...",
+    "filters": {
+      "search": "Recherche",
+      "searchPlaceholder": "Titre du livre...",
+      "year": "Année",
+      "type": "Type",
+      "all": "Tous",
+      "book": "Livre",
+      "magazine": "Revue",
+      "apply": "Appliquer les filtres",
+      "applying": "Application..."
+    },
+    "empty": "Aucun livre trouvé avec ces filtres.",
+    "back": "Retour",
+    "isbn": "ISBN",
+    "publicationYear": "Année de publication",
+    "na": "Non disponible",
+    "description": "Description",
+    "noDescription": "Aucune description disponible.",
+    "addToCart": "Ajouter au panier",
+    "addedToCart": "Livre ajouté au panier."
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide",
+    "user": "Utilisateur : {id}",
+    "remove": "Supprimer",
+    "total": "Total : €{amount}",
+    "buy": "Acheter",
+    "buying": "Achat en cours...",
+    "success": "Achat effectué avec succès.",
+    "error": "Erreur lors de l'achat.",
+    "emptyError": "Votre panier est vide.",
+    "back": "Retour"
+  },
+  "historic": {
+    "title": "Historique des achats",
+    "subtitle": "Livres précédemment acquis",
+    "empty": "Aucun achat dans l'historique pour l'instant."
+  },
+  "coworking": {
+    "title": "Espaces de co-working",
+    "subtitle": "Trouvez et réservez des espaces de travail disponibles.",
+    "badge": { "title": "Co-working", "text": "Gérez vos réservations ici." },
+    "spaces": { "title": "Tous les espaces", "subtitle": "Cliquez sur un espace pour plus d'informations.", "loading": "Chargement des espaces..." },
+    "capacity": "Capacité pour {n} personnes",
+    "occupied": "Occupé",
+    "available": "Disponible",
+    "reservedBy": "Réservé par {name}",
+    "reserve": "Réserver l'espace",
+    "myReservations": { "title": "Mes réservations", "subtitle": "Modifiez ou supprimez vos réservations actives.", "loading": "Chargement des réservations...", "empty": "Vous n'avez pas de réservations actives." },
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirm": { "title": "Supprimer la réservation", "message": "Êtes-vous sûr de vouloir supprimer cette réservation ?", "cancel": "Annuler", "confirm": "Supprimer", "error": "Impossible de supprimer la réservation. Veuillez réessayer." }
+  },
+  "reservation": {
+    "newLabel": "Nouvelle réservation",
+    "newTitle": "Créer une réservation",
+    "editLabel": "Modifier la réservation",
+    "editTitle": "Modifier la réservation",
+    "close": "Fermer",
+    "startTime": "Heure de début",
+    "endTime": "Heure de fin",
+    "cancel": "Annuler",
+    "submit": "Réserver",
+    "update": "Mettre à jour",
+    "errors": {
+      "required": "Vous devez sélectionner une heure de début et de fin.",
+      "invalid": "L'heure de fin doit être postérieure à l'heure de début.",
+      "save": "Erreur lors de l'enregistrement de la réservation. Veuillez réessayer."
+    }
+  }
+}

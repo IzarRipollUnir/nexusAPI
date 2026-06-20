@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { coworkingService } from '@/lib/coworkingService';
 import type { CoworkingSpace, Reservation } from '@/types';
 import CoworkingSpaceModal from './CoworkingSpaceModal';
@@ -16,6 +17,7 @@ const formatTime = (iso?: string) => {
 type Props = { userId: number };
 
 export default function CoworkingHomeClient({ userId }: Props) {
+  const t = useTranslations('coworking');
   const CURRENT_USER_ID = userId;
   const [spaces, setSpaces] = useState<CoworkingSpace[]>([]);
   const [myReservations, setMyReservations] = useState<Reservation[]>([]);
@@ -61,7 +63,7 @@ export default function CoworkingHomeClient({ userId }: Props) {
       setDeleteOpen(false);
       setReservationToDelete(null);
     } catch {
-      setOperationError('No se pudo eliminar la reserva. Intenta de nuevo.');
+      setOperationError(t('confirm.error'));
     } finally {
       setSaving(false);
     }
@@ -72,12 +74,12 @@ export default function CoworkingHomeClient({ userId }: Props) {
       <div className={styles.hero}>
         <div className={styles.heroHeader}>
           <div>
-            <h2 className={styles.heroTitle}>Espacios de Co-working</h2>
-            <p className={styles.heroText}>Encuentra y reserva espacios de trabajo disponibles.</p>
+            <h2 className={styles.heroTitle}>{t('title')}</h2>
+            <p className={styles.heroText}>{t('subtitle')}</p>
           </div>
           <div className={styles.heroBadge}>
-            <p className={styles.heroBadgeTitle}>Co-working</p>
-            <p className={styles.heroBadgeText}>Gestiona tus reservas desde aquí.</p>
+            <p className={styles.heroBadgeTitle}>{t('badge.title')}</p>
+            <p className={styles.heroBadgeText}>{t('badge.text')}</p>
           </div>
         </div>
       </div>
@@ -85,10 +87,10 @@ export default function CoworkingHomeClient({ userId }: Props) {
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
-            <h3 className={styles.sectionTitle}>Todos los espacios</h3>
-            <p className={styles.sectionSubtitle}>Haz clic en un espacio para ver más información.</p>
+            <h3 className={styles.sectionTitle}>{t('spaces.title')}</h3>
+            <p className={styles.sectionSubtitle}>{t('spaces.subtitle')}</p>
           </div>
-          {loadingSpaces && <span className={styles.loadingBadge}>Cargando espacios...</span>}
+          {loadingSpaces && <span className={styles.loadingBadge}>{t('spaces.loading')}</span>}
         </div>
 
         <div className={styles.grid}>
@@ -102,10 +104,10 @@ export default function CoworkingHomeClient({ userId }: Props) {
                 <div className={styles.cardHeader}>
                   <div>
                     <h4 className={styles.cardTitle}>{space.name}</h4>
-                    <p className={styles.cardMetadata}>Capacidad para {space.capacity} personas</p>
+                    <p className={styles.cardMetadata}>{t('capacity', { n: space.capacity })}</p>
                   </div>
                   <span className={[styles.statusBadge, space.occupied ? styles.statusOccupied : styles.statusAvailable].join(' ')}>
-                    {space.occupied ? 'Ocupado' : 'Disponible'}
+                    {space.occupied ? t('occupied') : t('available')}
                   </span>
                 </div>
 
@@ -113,7 +115,7 @@ export default function CoworkingHomeClient({ userId }: Props) {
 
                 {space.occupied && (
                   <div className={styles.cardDetails}>
-                    <p className={styles.cardDetailsTitle}>Reservado por {space.reservedBy}</p>
+                    <p className={styles.cardDetailsTitle}>{t('reservedBy', { name: space.reservedBy ?? '' })}</p>
                     <p className={styles.cardDetailsText}>{formatTime(space.startTime)} → {formatTime(space.endTime)}</p>
                   </div>
                 )}
@@ -125,7 +127,7 @@ export default function CoworkingHomeClient({ userId }: Props) {
                   className={styles.reserveButton}
                   onClick={(e) => { e.stopPropagation(); setSelectedSpace(space); setEditingReservation(null); setOperationError(''); setReservationOpen(true); }}
                 >
-                  Reservar espacio
+                  {t('reserve')}
                 </button>
               )}
             </article>
@@ -136,14 +138,14 @@ export default function CoworkingHomeClient({ userId }: Props) {
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
-            <h3 className={styles.sectionTitle}>Mis reservas</h3>
-            <p className={styles.sectionSubtitle}>Edita o elimina tus reservas activas.</p>
+            <h3 className={styles.sectionTitle}>{t('myReservations.title')}</h3>
+            <p className={styles.sectionSubtitle}>{t('myReservations.subtitle')}</p>
           </div>
-          {loadingReservations && <span className={styles.loadingBadge}>Cargando reservas...</span>}
+          {loadingReservations && <span className={styles.loadingBadge}>{t('myReservations.loading')}</span>}
         </div>
 
         {!loadingReservations && myReservations.length === 0 && (
-          <div className={styles.noResults}>No tienes reservas activas.</div>
+          <div className={styles.noResults}>{t('myReservations.empty')}</div>
         )}
 
         <div className={styles.reservationsList}>
@@ -156,10 +158,10 @@ export default function CoworkingHomeClient({ userId }: Props) {
                 </div>
                 <div className={styles.reservationActions}>
                   <button type="button" className={styles.buttonSecondary} onClick={() => { const s = spaces.find((sp) => sp.id === r.spaceId) ?? null; setSelectedSpace(s); setEditingReservation(r); setOperationError(''); setReservationOpen(true); }}>
-                    Editar
+                    {t('edit')}
                   </button>
                   <button type="button" className={styles.buttonDanger} onClick={() => { setReservationToDelete(r); setDeleteOpen(true); }}>
-                    Eliminar
+                    {t('delete')}
                   </button>
                 </div>
               </div>
@@ -185,15 +187,15 @@ export default function CoworkingHomeClient({ userId }: Props) {
         <div className={styles.confirmOverlay}>
           <div className={styles.confirmCard}>
             <div className={styles.confirmHeader}>
-              <h4 className={styles.confirmTitle}>Eliminar reserva</h4>
-              <p className={styles.confirmText}>¿Estás seguro de que deseas eliminar esta reserva?</p>
+              <h4 className={styles.confirmTitle}>{t('confirm.title')}</h4>
+              <p className={styles.confirmText}>{t('confirm.message')}</p>
             </div>
             <div className={styles.confirmBody}>
               <p className={styles.cardText}>{reservationToDelete.spaceName} · {formatTime(reservationToDelete.startTime)} → {formatTime(reservationToDelete.endTime)}</p>
               {operationError && <p className={styles.errorText}>{operationError}</p>}
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
-                <button type="button" className={styles.buttonSecondary} onClick={() => { setDeleteOpen(false); setReservationToDelete(null); }}>Cancelar</button>
-                <button type="button" className={styles.buttonDanger} onClick={handleConfirmDelete} disabled={saving}>Eliminar</button>
+                <button type="button" className={styles.buttonSecondary} onClick={() => { setDeleteOpen(false); setReservationToDelete(null); }}>{t('confirm.cancel')}</button>
+                <button type="button" className={styles.buttonDanger} onClick={handleConfirmDelete} disabled={saving}>{t('confirm.confirm')}</button>
               </div>
             </div>
           </div>

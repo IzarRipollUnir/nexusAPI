@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import type { Book, BookFilters } from '@/types';
 import styles from './LibraryCategoriesClient.module.css';
 
@@ -39,6 +40,7 @@ function mapApiBook(row: ApiBook): Book {
 }
 
 export function LibraryCategoriesClient({ categoryName, categoryId, initialBooks }: Props) {
+  const t = useTranslations('library');
   const [books, setBooks] = useState<Book[]>(initialBooks);
   const [loading, setLoading] = useState(false);
   const [filters, setFilters] = useState<BookFilters>({ categoryId });
@@ -69,22 +71,22 @@ export function LibraryCategoriesClient({ categoryName, categoryId, initialBooks
   return (
     <section className={styles.layout}>
       <aside className={styles.sidebar}>
-        <p className={styles.sidebarCategory}>Categoría: {categoryName}</p>
+        <p className={styles.sidebarCategory}>{t('category', { name: categoryName })}</p>
 
         <div className={styles.filters}>
           <label className={styles.field}>
-            Búsqueda
+            {t('filters.search')}
             <input
               className={styles.input}
               value={filters.q ?? ''}
               onChange={(e) => handleFilterChange('q', e.target.value)}
-              placeholder="Título del libro..."
+              placeholder={t('filters.searchPlaceholder')}
               type="text"
             />
           </label>
 
           <label className={styles.field}>
-            Año
+            {t('filters.year')}
             <input
               className={styles.input}
               value={filters.year ?? ''}
@@ -96,7 +98,7 @@ export function LibraryCategoriesClient({ categoryName, categoryId, initialBooks
           </label>
 
           <label className={styles.field}>
-            Tipo
+            {t('filters.type')}
             <select
               className={styles.input}
               value={filters.type ?? ''}
@@ -104,21 +106,21 @@ export function LibraryCategoriesClient({ categoryName, categoryId, initialBooks
                 handleFilterChange('type', (e.target.value as BookFilters['type']) || undefined)
               }
             >
-              <option value="">Todos</option>
-              <option value="book">Libro</option>
-              <option value="magazine">Revista</option>
+              <option value="">{t('filters.all')}</option>
+              <option value="book">{t('filters.book')}</option>
+              <option value="magazine">{t('filters.magazine')}</option>
             </select>
           </label>
 
           <button className={styles.applyButton} disabled={loading} onClick={applyFilters} type="button">
-            {loading ? 'Aplicando...' : 'Aplicar filtros'}
+            {loading ? t('filters.applying') : t('filters.apply')}
           </button>
         </div>
       </aside>
 
       <div className={styles.content}>
         {books.length === 0 ? (
-          <p className={styles.emptyState}>No hay libros para mostrar con estos filtros.</p>
+          <p className={styles.emptyState}>{t('empty')}</p>
         ) : (
           <div className={styles.grid}>
             {books.map((book) => (

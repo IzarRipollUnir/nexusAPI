@@ -1,0 +1,104 @@
+{
+  "nav": {
+    "library": "Library",
+    "coworking": "Co-working",
+    "logout": "Log out",
+    "login": "Sign in",
+    "logoutModal": {
+      "title": "Log out",
+      "message": "Are you sure you want to log out?",
+      "cancel": "Cancel",
+      "confirm": "Log out"
+    }
+  },
+  "home": {
+    "title": "Welcome to NEXUS",
+    "subtitle": "Your comprehensive university platform",
+    "loginButton": "Sign In",
+    "services": "Our Services",
+    "library": { "title": "University Library", "description": "Access thousands of academic books and journals" },
+    "coworking": { "title": "Co-working", "description": "Book collaborative workspaces" },
+    "cafeteria": { "title": "Cafeteria", "description": "Coming soon" },
+    "events": { "title": "Events", "description": "Coming soon" },
+    "access": "Access",
+    "unavailable": "Unavailable"
+  },
+  "library": {
+    "title": "University Library",
+    "bestsellers": "Top 10 Bestsellers",
+    "category": "Category: {name}",
+    "categories": "Categories",
+    "close": "Close",
+    "loadingCategories": "Loading categories...",
+    "filters": {
+      "search": "Search",
+      "searchPlaceholder": "Book title...",
+      "year": "Year",
+      "type": "Type",
+      "all": "All",
+      "book": "Book",
+      "magazine": "Magazine",
+      "apply": "Apply filters",
+      "applying": "Applying..."
+    },
+    "empty": "No books found with these filters.",
+    "back": "Back",
+    "isbn": "ISBN",
+    "publicationYear": "Publication year",
+    "na": "Not available",
+    "description": "Description",
+    "noDescription": "No description available.",
+    "addToCart": "Add to cart",
+    "addedToCart": "Book added to cart."
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "user": "User: {id}",
+    "remove": "Remove",
+    "total": "Total: €{amount}",
+    "buy": "Buy",
+    "buying": "Buying...",
+    "success": "Purchase completed successfully.",
+    "error": "Error processing purchase.",
+    "emptyError": "Your cart is empty.",
+    "back": "Back"
+  },
+  "historic": {
+    "title": "Purchase History",
+    "subtitle": "Previously acquired books",
+    "empty": "No purchases in history yet."
+  },
+  "coworking": {
+    "title": "Co-working Spaces",
+    "subtitle": "Find and book available workspaces.",
+    "badge": { "title": "Co-working", "text": "Manage your reservations here." },
+    "spaces": { "title": "All spaces", "subtitle": "Click on a space to see more information.", "loading": "Loading spaces..." },
+    "capacity": "Capacity for {n} people",
+    "occupied": "Occupied",
+    "available": "Available",
+    "reservedBy": "Reserved by {name}",
+    "reserve": "Reserve space",
+    "myReservations": { "title": "My reservations", "subtitle": "Edit or delete your active reservations.", "loading": "Loading reservations...", "empty": "You have no active reservations." },
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": { "title": "Delete reservation", "message": "Are you sure you want to delete this reservation?", "cancel": "Cancel", "confirm": "Delete", "error": "Could not delete the reservation. Please try again." }
+  },
+  "reservation": {
+    "newLabel": "New reservation",
+    "newTitle": "Create reservation",
+    "editLabel": "Edit reservation",
+    "editTitle": "Modify reservation",
+    "close": "Close",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "cancel": "Cancel",
+    "submit": "Reserve",
+    "update": "Update",
+    "errors": {
+      "required": "You must select start and end time.",
+      "invalid": "End time must be after start time.",
+      "save": "Error saving reservation. Please try again."
+    }
+  }
+}

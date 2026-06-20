@@ -1,6 +1,7 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import styles from './HomeClient.module.css';
 
 type HomeClientProps = {
@@ -8,34 +9,31 @@ type HomeClientProps = {
 };
 
 export function HomeClient({ isAuthenticated }: HomeClientProps) {
+  const t = useTranslations('home');
   const router = useRouter();
 
   const services = [
     {
-      title: 'Librería Universitaria',
-      description: 'Accede a miles de libros y revistas académicas',
+      key: 'library' as const,
       icon: '📚',
       link: '/library',
       accentClass: styles.serviceActionLibrary,
     },
     {
-      title: 'Co-working',
-      description: 'Reserva espacios de trabajo colaborativo',
+      key: 'coworking' as const,
       icon: '💼',
       link: '/coworking',
       accentClass: styles.serviceActionCoworking,
     },
     {
-      title: 'Cafetería',
-      description: 'Próximamente disponible',
+      key: 'cafeteria' as const,
       icon: '☕',
       link: '#',
       accentClass: styles.serviceActionCafeteria,
       disabled: true,
     },
     {
-      title: 'Eventos',
-      description: 'Próximamente disponible',
+      key: 'events' as const,
       icon: '🎫',
       link: '#',
       accentClass: styles.serviceActionEvent,
@@ -46,40 +44,40 @@ export function HomeClient({ isAuthenticated }: HomeClientProps) {
   return (
     <section className={styles.root}>
       <div className={styles.hero}>
-        <h1 className={styles.heroTitle}>Bienvenido a NEXUS</h1>
-        <p className={styles.heroSubtitle}>Tu plataforma universitaria integral</p>
+        <h1 className={styles.heroTitle}>{t('title')}</h1>
+        <p className={styles.heroSubtitle}>{t('subtitle')}</p>
         {!isAuthenticated ? (
           <a href="/auth/login" className={styles.heroButton}>
-            Iniciar Sesión
+            {t('loginButton')}
           </a>
         ) : null}
       </div>
 
-      <h2 className={styles.servicesTitle}>Nuestros Servicios</h2>
+      <h2 className={styles.servicesTitle}>{t('services')}</h2>
 
       <div className={styles.servicesGrid}>
         {services.map((service) => (
           <article
             className={`${styles.serviceCard} ${service.disabled ? styles.serviceDisabled : ''}`}
-            key={service.title}
+            key={service.key}
           >
             <div className={`${styles.serviceIconWrap} ${service.accentClass}`}>
               <span>{service.icon}</span>
             </div>
 
-            <h3 className={styles.serviceTitle}>{service.title}</h3>
-            <p className={styles.serviceDescription}>{service.description}</p>
+            <h3 className={styles.serviceTitle}>{t(`${service.key}.title`)}</h3>
+            <p className={styles.serviceDescription}>{t(`${service.key}.description`)}</p>
 
             {!service.disabled && isAuthenticated ? (
               <button
-                onClick={() => router.push(service.link)}
+                onClick={() => router.push(service.link as '/')}
                 className={`${styles.serviceAction} ${service.accentClass}`}
                 type="button"
               >
-                Acceder
+                {t('access')}
               </button>
             ) : (
-              <span className={styles.servicePlaceholder}>No disponible</span>
+              <span className={styles.servicePlaceholder}>{t('unavailable')}</span>
             )}
           </article>
         ))}
