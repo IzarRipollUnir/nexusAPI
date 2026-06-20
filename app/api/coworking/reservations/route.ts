@@ -1,7 +1,40 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { pool } from '@/lib/db';
+import { pool, query } from '@/lib/db';
 import { ReservationSchema } from '@/lib/schemas';
+
+export async function GET(request: NextRequest) {
+  const userId = request.nextUrl.searchParams.get('userId');
+  const id = userId ? Number(userId) : NaN;
+
+  if (!Number.isFinite(id) || id <= 0) {
+    return NextResponse.json({ error: 'userId inválido' }, { status: 400 });
+  }
+
+  const rows = await query<{
+    id: number;
+    user_id: number;
+    space_id: number;
+    space_name: string;
+    start_time: string;
+    end_time: string;
+  }>(
+    `SELECT
+       r.id,
+       r.user_id,
+       r.space_id,
+       s.name AS space_name,
+       r.start_time::text AS start_time,
+       r.end_time::text AS end_time
+     FROM reservations r
+     JOIN coworking_spaces s ON s.id = r.space_id
+     WHERE r.user_id = $1
+     ORDER BY r.start_time ASC`,
+    [id],
+  );
+
+  return NextResponse.json({ data: rows });
+}
 
 export async function POST(request: NextRequest) {
   const parsed = ReservationSchema.safeParse(await request.json());
