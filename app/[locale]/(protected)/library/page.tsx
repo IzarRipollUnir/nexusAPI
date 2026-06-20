@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { publications } from '@/lib/publications';
 import styles from '@/app/(protected)/library/page.module.css';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function LibraryHomePage() {
   const [bestSellers, t] = await Promise.all([

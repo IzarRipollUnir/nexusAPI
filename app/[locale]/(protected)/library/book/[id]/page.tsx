@@ -6,7 +6,16 @@ import { publications } from '@/lib/publications';
 import { AddToCartButton } from '@/app/(protected)/library/book/[id]/AddToCartButton';
 import styles from '@/app/(protected)/library/book/[id]/BookDetailPage.module.css';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  try {
+    const books = await publications.getTop();
+    return books.map((b) => ({ id: String(b.id) }));
+  } catch {
+    return [];
+  }
+}
 
 type Props = { params: Promise<{ id: string; locale: string }> };
 
