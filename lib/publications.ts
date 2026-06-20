@@ -62,12 +62,13 @@ export const publications = {
          i.cover,
          i.isbn,
          ARRAY[i.author] AS authors,
-         SUM(pi.quantity)::int AS sold
-       FROM purchase_items pi
-       JOIN purchases p ON p.id = pi.purchase_id
-       JOIN items i ON i.id = pi.item_id
+         COALESCE(SUM(pi.quantity) FILTER (
+           WHERE p.created_at >= NOW() - ($1 || ' days')::interval
+         ), 0)::int AS sold
+       FROM items i
        LEFT JOIN categories c ON c.id = i.category_id
-       WHERE p.created_at >= NOW() - ($1 || ' days')::interval
+       LEFT JOIN purchase_items pi ON pi.item_id = i.id
+       LEFT JOIN purchases p ON p.id = pi.purchase_id
        GROUP BY i.id, c.name
        ORDER BY sold DESC, i.title ASC
        LIMIT 10`,
