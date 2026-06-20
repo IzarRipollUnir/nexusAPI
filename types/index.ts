@@ -20,6 +20,8 @@ export type BookFilters = {
   q?: string;
   year?: number;
   type?: 'book' | 'magazine';
+  author?: string;
+  priceMax?: number;
 };
 
 export type CoworkingSpace = {

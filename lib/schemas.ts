@@ -5,6 +5,8 @@ export const ItemFiltersSchema = z.object({
   year: z.coerce.number().int().positive().optional(),
   categoryId: z.coerce.number().int().positive().optional(),
   q: z.string().trim().min(1).optional(),
+  author: z.string().trim().min(1).optional(),
+  priceMax: z.coerce.number().positive().optional(),
   limit: z.coerce.number().int().positive().max(100).optional(),
   days: z.coerce.number().int().positive().max(3650).optional(),
 });

@@ -38,6 +38,9 @@
       "all": "Tous",
       "book": "Livre",
       "magazine": "Revue",
+      "author": "Auteur",
+      "authorPlaceholder": "Nom de l'auteur...",
+      "priceMax": "Prix maximum (€)",
       "apply": "Appliquer les filtres",
       "applying": "Application..."
     },

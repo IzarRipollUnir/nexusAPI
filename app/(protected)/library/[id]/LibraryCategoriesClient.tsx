@@ -57,6 +57,8 @@ export function LibraryCategoriesClient({ categoryName, categoryId, initialBooks
       if (filters.q) params.set('q', filters.q);
       if (filters.year) params.set('year', String(filters.year));
       if (filters.type) params.set('type', filters.type);
+      if (filters.author) params.set('author', filters.author);
+      if (filters.priceMax) params.set('priceMax', String(filters.priceMax));
 
       const response = await fetch(`/api/publications?${params.toString()}`, { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudieron aplicar los filtros');
@@ -110,6 +112,31 @@ export function LibraryCategoriesClient({ categoryName, categoryId, initialBooks
               <option value="book">{t('filters.book')}</option>
               <option value="magazine">{t('filters.magazine')}</option>
             </select>
+          </label>
+
+          <label className={styles.field}>
+            {t('filters.author')}
+            <input
+              className={styles.input}
+              value={filters.author ?? ''}
+              onChange={(e) => handleFilterChange('author', e.target.value || undefined)}
+              placeholder={t('filters.authorPlaceholder')}
+              type="text"
+            />
+          </label>
+
+          <label className={styles.field}>
+            {t('filters.priceMax')}
+            <input
+              className={styles.input}
+              value={filters.priceMax ?? ''}
+              onChange={(e) =>
+                handleFilterChange('priceMax', e.target.value ? Number(e.target.value) : undefined)
+              }
+              min="0"
+              step="0.01"
+              type="number"
+            />
           </label>
 
           <button className={styles.applyButton} disabled={loading} onClick={applyFilters} type="button">

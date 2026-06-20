@@ -9,6 +9,8 @@ export async function GET(request: NextRequest) {
     year: request.nextUrl.searchParams.get('year') ?? undefined,
     categoryId: request.nextUrl.searchParams.get('categoryId') ?? undefined,
     q: request.nextUrl.searchParams.get('q') ?? undefined,
+    author: request.nextUrl.searchParams.get('author') ?? undefined,
+    priceMax: request.nextUrl.searchParams.get('priceMax') ?? undefined,
     limit: request.nextUrl.searchParams.get('limit') ?? undefined,
   });
 
@@ -28,6 +30,8 @@ export async function GET(request: NextRequest) {
   if (parsed.data.year) addWhere('i.year = ?', parsed.data.year);
   if (parsed.data.categoryId) addWhere('i.category_id = ?', parsed.data.categoryId);
   if (parsed.data.q) addWhere('i.title ILIKE ?', `%${parsed.data.q}%`);
+  if (parsed.data.author) addWhere('i.author ILIKE ?', `%${parsed.data.author}%`);
+  if (parsed.data.priceMax) addWhere('i.price <= ?', parsed.data.priceMax);
 
   const rows = await query<{
     id: number;
